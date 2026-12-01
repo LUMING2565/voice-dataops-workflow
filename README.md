@@ -4,8 +4,8 @@
 
 一个以中文为主的 Streamlit 作品集 Demo，展示语音数据需求、音频处理、标注复核、质检、ASR 评测和数据回流。所有商业参数与模拟项目均为虚构；不代表真实客户、合同、模型推理或交付成果。
 
-- 在线 Demo：**尚未部署，链接待部署后填写**。
-- GitHub：建议仓库名 `voice-dataops-workflow`；仓库和公开链接需由项目所有者创建。
+- 在线 Demo：[VoiceDataOps 在线体验](https://odyikswugytqhxynr945eg.streamlit.app/)。
+- GitHub：[voice-dataops-workflow](https://github.com/LUMING2565/voice-dataops-workflow)。
 - 本地产品截图（模拟数据）：
 
 ![Dashboard](docs/screenshots/dashboard.jpg)

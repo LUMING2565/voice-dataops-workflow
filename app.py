@@ -294,7 +294,14 @@ elif page=='数据交付报告':
 ## 版本记录
 {chr(10).join('- '+x['dataset']+' / '+x['model']+'：'+(x['note'] or '') for x in versions) or '暂无版本记录'}
 """
-    st.markdown(report); st.download_button('下载 Markdown 报告',report.encode('utf-8'),'delivery_report.md','text/markdown',on_click=lambda:log('Delivery Report Workflow','项目记录','汇总数据、标注、评测及版本','Markdown 报告','人工检查交付内容'))
+    st.markdown(report)
+    # Streamlit callbacks run before the script rebinds the session database context.
+    # Record report preparation during the normal script run, never in a callback.
+    report_log_key=f'report_prepared_{pid}'
+    if not st.session_state.get(report_log_key):
+        log('Delivery Report Workflow','项目记录','汇总数据、标注、评测及版本','Markdown 报告已生成','人工检查交付内容')
+        st.session_state[report_log_key]=True
+    st.download_button('下载 Markdown 报告',report.encode('utf-8'),'delivery_report.md','text/markdown')
     for label,rows in [('音频清单',a),('标注清单',an),('质检记录',ins),('评测记录',ev),('Bad Case',cases)]:
         if rows: st.download_button('下载'+label+' CSV',frame(rows).drop(columns=['path','sha256'],errors='ignore').to_csv(index=False).encode('utf-8-sig'),label+'.csv','text/csv')
 
