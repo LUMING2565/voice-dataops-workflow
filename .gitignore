@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+.env
+uploads/*
+data/*.db
+!uploads/.gitkeep
+!data/.gitkeep
+
+# Runtime data, local secrets, workspace artifacts
+.streamlit/secrets.toml
+work/
+outputs/
+*.sqlite
+*.sqlite3
